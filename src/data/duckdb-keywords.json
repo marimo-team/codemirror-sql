@@ -2,166 +2,174 @@
   "keywords": {
     "array_agg": {
       "description": "Returns a LIST containing all the values of a column.",
-      "example": "list(A)"
+      "example": "array_agg(A)"
     },
     "array_aggr": {
-      "description": "Executes the aggregate function name on the elements of list",
-      "example": "list_aggregate([1, 2, NULL], 'min')"
+      "description": "Executes the aggregate function `function_name` on the elements of `list`.",
+      "example": "array_aggr([1, 2, NULL], 'min')"
     },
     "array_aggregate": {
-      "description": "Executes the aggregate function name on the elements of list",
-      "example": "list_aggregate([1, 2, NULL], 'min')"
+      "description": "Executes the aggregate function `function_name` on the elements of `list`.",
+      "example": "array_aggregate([1, 2, NULL], 'min')"
     },
     "array_apply": {
-      "description": "Returns a list that is the result of applying the lambda function to each element of the input list. See the Lambda Functions section for more details",
-      "example": "list_transform([1, 2, 3], lambda x: x + 1)"
+      "description": "Returns a list that is the result of applying the `lambda` function to each element of the input `list`. The return type is defined by the return type of the `lambda` function.",
+      "example": "array_apply([1, 2, 3], lambda x : x + 1)"
     },
     "array_cat": {
-      "description": "Concatenates two lists.",
-      "example": "list_concat([2, 3], [4, 5, 6])"
+      "description": "Concatenates lists. `NULL` inputs are skipped. See also operator `||`.",
+      "example": "array_cat([2, 3], [4, 5, 6], [7])"
     },
     "array_concat": {
-      "description": "Concatenates two lists.",
-      "example": "list_concat([2, 3], [4, 5, 6])"
+      "description": "Concatenates lists. `NULL` inputs are skipped. See also operator `||`.",
+      "example": "array_concat([2, 3], [4, 5, 6], [7])"
     },
     "array_contains": {
       "description": "Returns true if the list contains the element.",
-      "example": "list_contains([1, 2, NULL], 1)"
+      "example": "array_contains([1, 2, NULL], 1)"
     },
     "array_cosine_distance": {
-      "description": "Compute the cosine distance between two arrays of the same size. The array elements can not be NULL. The arrays can have any size as long as the size is the same for both arguments.",
-      "example": "array_cosine_distance([1, 2, 3], [1, 2, 3])"
+      "description": "Computes the cosine distance between two arrays of the same size. The array elements can not be `NULL`. The arrays can have any size as long as the size is the same for both arguments.",
+      "example": "array_cosine_distance(array_value(1.0::FLOAT, 2.0::FLOAT, 3.0::FLOAT), array_value(2.0::FLOAT, 3.0::FLOAT, 4.0::FLOAT))"
     },
     "array_cosine_similarity": {
-      "description": "Compute the cosine similarity between two arrays of the same size. The array elements can not be NULL. The arrays can have any size as long as the size is the same for both arguments.",
-      "example": "array_cosine_similarity([1, 2, 3], [1, 2, 3])"
+      "description": "Computes the cosine similarity between two arrays of the same size. The array elements can not be `NULL`. The arrays can have any size as long as the size is the same for both arguments.",
+      "example": "array_cosine_similarity(array_value(1.0::FLOAT, 2.0::FLOAT, 3.0::FLOAT), array_value(2.0::FLOAT, 3.0::FLOAT, 4.0::FLOAT))"
     },
     "array_cross_product": {
-      "description": "Compute the cross product of two arrays of size 3. The array elements can not be NULL.",
-      "example": "array_cross_product([1, 2, 3], [1, 2, 3])"
+      "description": "Computes the cross product of two arrays of size 3. The array elements can not be `NULL`.",
+      "example": "array_cross_product(array_value(1.0::FLOAT, 2.0::FLOAT, 3.0::FLOAT), array_value(2.0::FLOAT, 3.0::FLOAT, 4.0::FLOAT))"
     },
     "array_distance": {
-      "description": "Compute the distance between two arrays of the same size. The array elements can not be NULL. The arrays can have any size as long as the size is the same for both arguments.",
-      "example": "array_distance([1, 2, 3], [1, 2, 3])"
+      "description": "Computes the distance between two arrays of the same size. The array elements can not be `NULL`. The arrays can have any size as long as the size is the same for both arguments.",
+      "example": "array_distance(array_value(1.0::FLOAT, 2.0::FLOAT, 3.0::FLOAT), array_value(2.0::FLOAT, 3.0::FLOAT, 4.0::FLOAT))"
     },
     "array_distinct": {
-      "description": "Removes all duplicates and NULLs from a list. Does not preserve the original order",
-      "example": "list_distinct([1, 1, NULL, -3, 1, 5])"
+      "description": "Removes all duplicates and `NULL` values from a list. Does not preserve the original order.",
+      "example": "array_distinct([1, 1, NULL, -3, 1, 5])"
     },
     "array_dot_product": {
-      "description": "Compute the inner product between two arrays of the same size. The array elements can not be NULL. The arrays can have any size as long as the size is the same for both arguments.",
-      "example": "array_inner_product([1, 2, 3], [1, 2, 3])"
+      "description": "Computes the inner product between two arrays of the same size. The array elements can not be `NULL`. The arrays can have any size as long as the size is the same for both arguments.",
+      "example": "array_dot_product(array_value(1.0::FLOAT, 2.0::FLOAT, 3.0::FLOAT), array_value(2.0::FLOAT, 3.0::FLOAT, 4.0::FLOAT))"
     },
     "array_extract": {
-      "description": "Extract the indexth (1-based) value from the array.",
+      "description": "Extracts a single character from a `string` using a (1-based) `index`.",
       "example": "array_extract('DuckDB', 2)"
     },
     "array_filter": {
-      "description": "Constructs a list from those elements of the input list for which the lambda function returns true",
-      "example": "list_filter([3, 4, 5], lambda x: x > 4)"
+      "description": "Constructs a list from those elements of the input `list` for which the `lambda` function returns `true`. DuckDB must be able to cast the `lambda` function's return type to `BOOL`. The return type of `list_filter` is the same as the input list's.",
+      "example": "array_filter([3, 4, 5], lambda x : x > 4)"
     },
     "array_grade_up": {
-      "description": "Returns the index of their sorted position.",
-      "example": "list_grade_up([3, 6, 1, 2])"
+      "description": "Works like list_sort, but the results are the indexes that correspond to the position in the original list instead of the actual values.",
+      "example": "array_grade_up([3, 6, 1, 2])"
     },
     "array_has": {
       "description": "Returns true if the list contains the element.",
-      "example": "list_contains([1, 2, NULL], 1)"
+      "example": "array_has([1, 2, NULL], 1)"
     },
     "array_has_all": {
-      "description": "Returns true if all elements of l2 are in l1. NULLs are ignored.",
-      "example": "list_has_all([1, 2, 3], [2, 3])"
+      "description": "Returns true if all elements of list2 are in list1. NULLs are ignored.",
+      "example": "array_has_all([1, 2, 3], [2, 3])"
     },
     "array_has_any": {
       "description": "Returns true if the lists have any element in common. NULLs are ignored.",
-      "example": "list_has_any([1, 2, 3], [2, 3, 4])"
+      "example": "array_has_any([1, 2, 3], [2, 3, 4])"
     },
     "array_indexof": {
-      "description": "Returns the index of the element if the list contains the element. If the element is not found, it returns NULL.",
-      "example": "list_position([1, 2, NULL], 2)"
+      "description": "Returns the index of the `element` if the `list` contains the `element`. If the `element` is not found, it returns `NULL`.",
+      "example": "array_indexof([1, 2, NULL], 2)"
     },
     "array_inner_product": {
-      "description": "Compute the inner product between two arrays of the same size. The array elements can not be NULL. The arrays can have any size as long as the size is the same for both arguments.",
-      "example": "array_inner_product([1, 2, 3], [1, 2, 3])"
+      "description": "Computes the inner product between two arrays of the same size. The array elements can not be `NULL`. The arrays can have any size as long as the size is the same for both arguments.",
+      "example": "array_inner_product(array_value(1.0::FLOAT, 2.0::FLOAT, 3.0::FLOAT), array_value(2.0::FLOAT, 3.0::FLOAT, 4.0::FLOAT))"
+    },
+    "array_intersect": {
+      "description": "Returns a list containing the distinct elements that are present in both `list1` and `list2`.",
+      "example": "array_intersect([1, 2, 3], [2, 3, 4])"
     },
     "array_length": {
       "description": "Returns the length of the `list`.",
-      "example": "array_length([1,2,3])"
+      "example": "array_length([1, 2, 3])"
     },
     "array_negative_dot_product": {
-      "description": "Compute the negative inner product between two arrays of the same size. The array elements can not be NULL. The arrays can have any size as long as the size is the same for both arguments.",
-      "example": "array_negative_inner_product([1, 2, 3], [1, 2, 3])"
+      "description": "Computes the negative inner product between two arrays of the same size. The array elements can not be `NULL`. The arrays can have any size as long as the size is the same for both arguments.",
+      "example": "array_negative_dot_product(array_value(1.0::FLOAT, 2.0::FLOAT, 3.0::FLOAT), array_value(2.0::FLOAT, 3.0::FLOAT, 4.0::FLOAT))"
     },
     "array_negative_inner_product": {
-      "description": "Compute the negative inner product between two arrays of the same size. The array elements can not be NULL. The arrays can have any size as long as the size is the same for both arguments.",
-      "example": "array_negative_inner_product([1, 2, 3], [1, 2, 3])"
+      "description": "Computes the negative inner product between two arrays of the same size. The array elements can not be `NULL`. The arrays can have any size as long as the size is the same for both arguments.",
+      "example": "array_negative_inner_product(array_value(1.0::FLOAT, 2.0::FLOAT, 3.0::FLOAT), array_value(2.0::FLOAT, 3.0::FLOAT, 4.0::FLOAT))"
     },
     "array_position": {
-      "description": "Returns the index of the element if the list contains the element. If the element is not found, it returns NULL.",
-      "example": "list_position([1, 2, NULL], 2)"
+      "description": "Returns the index of the `element` if the `list` contains the `element`. If the `element` is not found, it returns `NULL`.",
+      "example": "array_position([1, 2, NULL], 2)"
     },
     "array_reduce": {
-      "description": "Returns a single value that is the result of applying the lambda function to each element of the input list, starting with the first element and then repeatedly applying the lambda function to the result of the previous application and the next element of the list. When an initial value is provided, it is used as the first argument to the lambda function",
-      "example": "list_reduce([1, 2, 3], lambda x, y: x + y)"
+      "description": "Reduces all elements of the input `list` into a single scalar value by executing the `lambda` function on a running result and the next list element. The `lambda` function has an optional `initial_value` argument.",
+      "example": "array_reduce([1, 2, 3], lambda x, y : x + y)"
     },
     "array_resize": {
-      "description": "Resizes the list to contain size elements. Initializes new elements with value or NULL if value is not set.",
-      "example": "list_resize([1, 2, 3], 5, 0)"
+      "description": "Resizes the `list` to contain `size` elements. Initializes new elements with `value` or `NULL` if `value` is not set.",
+      "example": "array_resize([1, 2, 3], 5, 0)"
     },
     "array_reverse_sort": {
-      "description": "Sorts the elements of the list in reverse order",
-      "example": "list_reverse_sort([3, 6, 1, 2])"
+      "description": "Sorts the elements of the list in reverse order.",
+      "example": "array_reverse_sort([3, 6, 1, 2])"
     },
     "array_select": {
-      "description": "Returns a list based on the elements selected by the index_list.",
-      "example": "list_select([10, 20, 30, 40], [1, 4])"
+      "description": "Returns a list based on the elements selected by the `index_list`.",
+      "example": "array_select([10, 20, 30, 40], [1, 4])"
     },
     "array_slice": {
-      "description": "list_slice with added step feature.",
-      "example": "list_slice([4, 5, 6], 2, 3)"
+      "description": "Extracts a sublist or substring using slice conventions. Negative values are accepted.",
+      "example": "array_slice('DuckDB', 3, 4)"
     },
     "array_sort": {
-      "description": "Sorts the elements of the list",
-      "example": "list_sort([3, 6, 1, 2])"
+      "description": "Sorts the elements of the list.",
+      "example": "array_sort([3, 6, 1, 2])"
     },
     "array_transform": {
-      "description": "Returns a list that is the result of applying the lambda function to each element of the input list. See the Lambda Functions section for more details",
-      "example": "list_transform([1, 2, 3], lambda x: x + 1)"
+      "description": "Returns a list that is the result of applying the `lambda` function to each element of the input `list`. The return type is defined by the return type of the `lambda` function.",
+      "example": "array_transform([1, 2, 3], lambda x : x + 1)"
     },
     "array_unique": {
-      "description": "Counts the unique elements of a list",
-      "example": "list_unique([1, 1, NULL, -3, 1, 5])"
+      "description": "Counts the unique elements of a `list`.",
+      "example": "array_unique([1, 1, NULL, -3, 1, 5])"
     },
     "array_value": {
-      "description": "Create an ARRAY containing the argument values.",
-      "example": "array_value(4, 5, 6)"
+      "description": "Creates an `ARRAY` containing the argument values.",
+      "example": "array_value(1.0::FLOAT, 2.0::FLOAT, 3.0::FLOAT)"
     },
     "array_where": {
-      "description": "Returns a list with the BOOLEANs in mask_list applied as a mask to the value_list.",
-      "example": "list_where([10, 20, 30, 40], [true, false, false, true])"
+      "description": "Returns a list with the `BOOLEAN`s in `mask_list` applied as a mask to the `value_list`.",
+      "example": "array_where([10, 20, 30, 40], [true, false, false, true])"
     },
     "array_zip": {
-      "description": "Zips k LISTs to a new LIST whose length will be that of the longest list. Its elements are structs of k elements from each list list_1, …, list_k, missing elements are replaced with NULL. If truncate is set, all lists are truncated to the smallest list length.",
-      "example": "list_zip([1, 2], [3, 4], [5, 6])"
+      "description": "Zips n `LIST`s to a new `LIST` whose length will be that of the longest list. Its elements are structs of n elements from each list `list_1`, …, `list_n`, missing elements are replaced with `NULL`. If `truncate` is set, all lists are truncated to the smallest list length.",
+      "example": "array_zip([1, 2], [3, 4], [5, 6])"
     },
     "cast_to_type": {
       "description": "Casts the first argument to the type of the second argument",
       "example": "cast_to_type('42', NULL::INTEGER)"
     },
+    "combine_aggr": {
+      "description": "Combines exported aggregate states",
+      "example": "combine_aggr(state_column)"
+    },
     "concat": {
-      "description": "Concatenates many strings together.",
+      "description": "Concatenates multiple strings or lists. `NULL` inputs are skipped. See also operator `||`.",
       "example": "concat('Hello', ' ', 'World')"
     },
     "concat_ws": {
-      "description": "Concatenates strings together separated by the specified separator.",
+      "description": "Concatenates many strings, separated by `separator`. `NULL` inputs are skipped.",
       "example": "concat_ws(', ', 'Banana', 'Apple', 'Melon')"
     },
     "contains": {
-      "description": "Returns true if the `list` contains the `element`.",
-      "example": "contains([1, 2, NULL], 1)"
+      "description": "Returns `true` if `search_string` is found within `string`.",
+      "example": "contains('abc', 'a')"
     },
     "count": {
-      "description": "Returns the number of non-null values in arg.",
+      "description": "Returns the number of non-NULL values in arg.",
       "example": "count(A)"
     },
     "count_if": {
@@ -170,7 +178,7 @@
     },
     "countif": {
       "description": "Counts the total number of TRUE values for a boolean column",
-      "example": "count_if(A)"
+      "example": "countif(A)"
     },
     "date_diff": {
       "description": "The number of partition boundaries between the timestamps",
@@ -190,19 +198,19 @@
     },
     "datediff": {
       "description": "The number of partition boundaries between the timestamps",
-      "example": "date_diff('hour', TIMESTAMPTZ '1992-09-30 23:59:59', TIMESTAMPTZ '1992-10-01 01:58:00')"
+      "example": "datediff('hour', TIMESTAMPTZ '1992-09-30 23:59:59', TIMESTAMPTZ '1992-10-01 01:58:00')"
     },
     "datepart": {
       "description": "Get subfield (equivalent to extract)",
-      "example": "date_part('minute', TIMESTAMP '1992-09-20 20:38:40')"
+      "example": "datepart('minute', TIMESTAMP '1992-09-20 20:38:40')"
     },
     "datesub": {
       "description": "The number of complete partitions between the timestamps",
-      "example": "date_sub('hour', TIMESTAMPTZ '1992-09-30 23:59:59', TIMESTAMPTZ '1992-10-01 01:58:00')"
+      "example": "datesub('hour', TIMESTAMPTZ '1992-09-30 23:59:59', TIMESTAMPTZ '1992-10-01 01:58:00')"
     },
     "datetrunc": {
       "description": "Truncate to specified precision",
-      "example": "date_trunc('hour', TIMESTAMPTZ '1992-09-20 20:38:40')"
+      "example": "datetrunc('hour', TIMESTAMPTZ '1992-09-20 20:38:40')"
     },
     "day": {
       "description": "Extract the day component from a date or timestamp",
@@ -225,7 +233,7 @@
       "example": "dayofyear(timestamp '2021-08-03 11:59:44.123456')"
     },
     "generate_series": {
-      "description": "Create a list of values between start and stop - the stop parameter is inclusive",
+      "description": "Creates a list of values between `start` and `stop` - the stop parameter is inclusive.",
       "example": "generate_series(2, 5, 3)"
     },
     "histogram": {
@@ -241,20 +249,24 @@
       "example": "string_agg(A, '-')"
     },
     "string_split": {
-      "description": "Splits the `string` along the `separator`",
+      "description": "Splits the `string` along the `separator`.",
       "example": "string_split('hello-world', '-')"
     },
     "string_split_regex": {
-      "description": "Splits the `string` along the `regex`",
+      "description": "Splits the `string` along the `regex`. A set of optional regex `options` can be set.",
       "example": "string_split_regex('hello world; 42', ';? ')"
     },
     "string_to_array": {
-      "description": "Splits the `string` along the `separator`",
-      "example": "string_split('hello-world', '-')"
+      "description": "Splits the `string` along the `separator`.",
+      "example": "string_to_array('hello-world', '-')"
     },
     "struct_concat": {
       "description": "Merge the multiple STRUCTs into a single STRUCT.",
       "example": "struct_concat(struct_pack(i := 4), struct_pack(s := 'string'))"
+    },
+    "struct_contains": {
+      "description": "Check if an unnamed STRUCT contains the value.",
+      "example": "struct_contains(ROW(3, 3, 0), 3)"
     },
     "struct_extract": {
       "description": "Extract the named entry from the STRUCT.",
@@ -264,33 +276,61 @@
       "description": "Extract the entry from the STRUCT by position (starts at 1!).",
       "example": "struct_extract_at({'i': 3, 'v2': 3, 'v3': 0}, 2)"
     },
+    "struct_has": {
+      "description": "Check if an unnamed STRUCT contains the value.",
+      "example": "struct_has(ROW(3, 3, 0), 3)"
+    },
+    "struct_indexof": {
+      "description": "Get the position of the entry in an unnamed STRUCT, starting at 1.",
+      "example": "struct_indexof(ROW(3, 3, 0), 3)"
+    },
     "struct_insert": {
       "description": "Adds field(s)/value(s) to an existing STRUCT with the argument values. The entry name(s) will be the bound variable name(s)",
       "example": "struct_insert({'a': 1}, b := 2)"
+    },
+    "struct_keys": {
+      "description": "Returns the field names of a STRUCT as a list",
+      "example": "struct_keys({'a': 1, 'b': 2})"
     },
     "struct_pack": {
       "description": "Create a STRUCT containing the argument values. The entry name will be the bound variable name.",
       "example": "struct_pack(i := 4, s := 'string')"
     },
+    "struct_position": {
+      "description": "Get the position of the entry in an unnamed STRUCT, starting at 1.",
+      "example": "struct_position(ROW(3, 3, 0), 3)"
+    },
+    "struct_update": {
+      "description": "Changes field(s)/value(s) to an existing STRUCT with the argument values. The entry name(s) will be the bound variable name(s)",
+      "example": "struct_update({'a': 1}, a := 2)"
+    },
+    "struct_values": {
+      "description": "Returns the field values of a STRUCT as an UnnamedStruct",
+      "example": "struct_values({'a': 1, 'b': 'world'})"
+    },
     "substring": {
-      "description": "Extract substring of `length` characters starting from character `start`. Note that a start value of 1 refers to the first character of the `string`.",
-      "example": "substring('Hello', 2, 2)"
+      "description": "Extracts substring starting from character `start` up to the end of the string. If optional argument `length` is set, extracts a substring of `length` characters instead. Note that a `start` value of `1` refers to the first character of the `string`.",
+      "example": "substring('Hello', 2)"
     },
     "substring_grapheme": {
-      "description": "Extract substring of `length` grapheme clusters starting from character `start`. Note that a start value of 1 refers to the first character of the `string`.",
-      "example": "substring_grapheme('🦆🤦🏼‍♂️🤦🏽‍♀️🦆', 3, 2)"
+      "description": "Extracts substring starting from grapheme clusters `start` up to the end of the string. If optional argument `length` is set, extracts a substring of `length` grapheme clusters instead. Note that a `start` value of `1` refers to the `first` character of the `string`.",
+      "example": "substring_grapheme('🦆🤦🏼‍♂️🤦🏽‍♀️🦆', 3)"
+    },
+    "to_aggregate_state": {
+      "description": "Converts a value into the aggregate state of the aggregate function with the given name and signature. The type of the value must exactly match the state layout of the aggregate function. An optional fourth argument supplies constant parameter values (e.g. string_agg's separator) as a list with one entry per argument, using NULL for arguments that are not bound to a constant.",
+      "example": "to_aggregate_state({'count': 1, 'value': 42.0}, 'avg', ['DOUBLE'])"
     },
     "to_base": {
-      "description": "Converts a value to a string in the given base radix, optionally padding with leading zeros to the minimum length",
-      "example": "to_base(42, 16)"
+      "description": "Converts `number` to a string in the given base `radix`, optionally padding with leading zeros to `min_length`.",
+      "example": "to_base(42, 16, 5)"
     },
     "to_base64": {
-      "description": "Converts a `blob` to a base64 encoded `string`.",
-      "example": "base64('A'::BLOB)"
+      "description": "Converts a `blob` to a base64 encoded string.",
+      "example": "to_base64('A'::BLOB)"
     },
     "to_binary": {
-      "description": "Converts the value to binary representation",
-      "example": "bin(42)"
+      "description": "Converts the `string` to binary representation.",
+      "example": "to_binary('Aa')"
     },
     "to_centuries": {
       "description": "Construct a century interval",
@@ -305,8 +345,8 @@
       "example": "to_decades(5)"
     },
     "to_hex": {
-      "description": "Converts the value to hexadecimal representation.",
-      "example": "hex(42)"
+      "description": "Converts `blob` to `VARCHAR` using hexadecimal encoding.",
+      "example": "to_hex('\\xAA\\xBB'::BLOB)"
     },
     "to_hours": {
       "description": "Construct a hour interval",
@@ -353,8 +393,8 @@
       "example": "to_years(5)"
     },
     "trim": {
-      "description": "Removes any spaces from either side of the string.",
-      "example": "trim('>>>>test<<', '><')"
+      "description": "Removes any occurrences of any of the `characters` from either side of the `string`. `characters` defaults to `space`.",
+      "example": "trim('    test  ')"
     }
   }
 }
