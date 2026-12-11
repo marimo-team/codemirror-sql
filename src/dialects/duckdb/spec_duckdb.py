@@ -35,6 +35,12 @@ DOCUMENTED_FUNCTION_PREFIXES = (
 )
 # DuckDB accepts this ordered-set aggregate syntax without listing it as a function.
 EXTRA_KEYWORDS = {"percentile_cont"}
+# CodeMirror assigns one token kind to these words, including in SQL statements.
+KEYWORD_TYPE_NAMES = {"array", "type", "union"}
+DESCRIPTION_CORRECTIONS = {
+    # typos:ignore-next-line
+    "Construct a millenium interval": "Construct a millennium interval",
+}
 
 KEYWORDS_QUERY = """
     SELECT keyword_name FROM duckdb_keywords()
@@ -47,10 +53,13 @@ KEYWORDS_QUERY = """
 """
 
 FUNCTION_DOCS_QUERY = """
-    SELECT lower(function_name), max(description), max(examples)[1]
+    SELECT lower(function_name), description, examples[1]
     FROM duckdb_functions()
     WHERE description IS NOT NULL AND description != ''
-    GROUP BY lower(function_name)
+    QUALIFY row_number() OVER (
+        PARTITION BY lower(function_name)
+        ORDER BY examples[1] IS NULL, len(parameters), description, examples[1]
+    ) = 1
     ORDER BY lower(function_name)
 """
 
@@ -83,9 +92,13 @@ def generate(root: Path) -> None:
             name.lower()
             for (name,) in connection.execute("SELECT type_name FROM duckdb_types()").fetchall()
             if re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]*", name)
+            and name.lower() not in KEYWORD_TYPE_NAMES
         }
         function_docs = {
-            name: {"description": description, "example": example}
+            name: {
+                "description": DESCRIPTION_CORRECTIONS.get(description, description),
+                "example": example,
+            }
             for name, description, example in connection.execute(FUNCTION_DOCS_QUERY).fetchall()
             if name.startswith(DOCUMENTED_FUNCTION_PREFIXES)
         }

@@ -2,7 +2,11 @@ import { expect, it } from "vitest";
 import { DuckDBDialect } from "./duckdb.js";
 
 it("highlights DuckDB 2 types without reclassifying SQL keywords", () => {
-  const sql = "WITH data AS (SELECT CAST(value AS VARIANT)) SELECT ts AT TIME ZONE 'UTC' FROM data";
+  const sql = [
+    "WITH data AS (SELECT CAST(value AS VARIANT)) SELECT ts AT TIME ZONE 'UTC' FROM data",
+    "SELECT ARRAY[1] UNION ALL SELECT ARRAY[2]",
+    "CREATE TYPE mood AS ENUM ('happy')",
+  ].join("; ");
   const tree = DuckDBDialect.language.parser.parse(sql);
   const tokenKinds = new Map<string, string>();
 
@@ -14,7 +18,8 @@ it("highlights DuckDB 2 types without reclassifying SQL keywords", () => {
     },
   });
 
-  expect(tokenKinds.get("WITH")).toBe("Keyword");
-  expect(tokenKinds.get("ZONE")).toBe("Keyword");
+  for (const keyword of ["WITH", "ZONE", "ARRAY", "UNION", "TYPE"]) {
+    expect(tokenKinds.get(keyword), keyword).toBe("Keyword");
+  }
   expect(tokenKinds.get("VARIANT")).toBe("Type");
 });

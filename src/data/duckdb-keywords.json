@@ -89,7 +89,7 @@
       "example": "array_intersect([1, 2, 3], [2, 3, 4])"
     },
     "array_length": {
-      "description": "`array_length` for lists with dimensions other than 1 not implemented",
+      "description": "Returns the length of the `list`.",
       "example": "array_length([1, 2, 3])"
     },
     "array_negative_dot_product": {
@@ -121,8 +121,8 @@
       "example": "array_select([10, 20, 30, 40], [1, 4])"
     },
     "array_slice": {
-      "description": "list_slice with added step feature.",
-      "example": "array_slice([4, 5, 6], 1, 3, 2)"
+      "description": "Extracts a sublist or substring using slice conventions. Negative values are accepted.",
+      "example": "array_slice('DuckDB', 3, 4)"
     },
     "array_sort": {
       "description": "Sorts the elements of the list.",
@@ -329,8 +329,8 @@
       "example": "to_base64('A'::BLOB)"
     },
     "to_binary": {
-      "description": "Converts the `value` to binary representation.",
-      "example": "to_binary(42)"
+      "description": "Converts the `string` to binary representation.",
+      "example": "to_binary('Aa')"
     },
     "to_centuries": {
       "description": "Construct a century interval",
@@ -345,8 +345,8 @@
       "example": "to_decades(5)"
     },
     "to_hex": {
-      "description": "Converts the `value` to `VARCHAR` using hexadecimal representation.",
-      "example": "to_hex(42)"
+      "description": "Converts `blob` to `VARCHAR` using hexadecimal encoding.",
+      "example": "to_hex('\\xAA\\xBB'::BLOB)"
     },
     "to_hours": {
       "description": "Construct a hour interval",
@@ -357,7 +357,7 @@
       "example": "to_microseconds(5)"
     },
     "to_millennia": {
-      "description": "Construct a millenium interval",
+      "description": "Construct a millennium interval",
       "example": "to_millennia(1)"
     },
     "to_milliseconds": {
