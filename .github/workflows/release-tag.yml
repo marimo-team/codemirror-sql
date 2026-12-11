@@ -25,11 +25,11 @@ jobs:
           ref: ${{ github.event.pull_request.merge_commit_sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
       - name: Tag merged release
-        uses: marimo-team/internal-gh-actions/release-tag@3c6ddeb4b132541309e3c56bbca8b3605d24ecfd
+        uses: marimo-team/internal-gh-actions/release-tag@4f73587b473ec48dec41bf7720bf2692d1b9192b
         with:
           app-id: ${{ vars.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -46,6 +46,6 @@ jobs:
       pull-requests: read
       contents: read
     steps:
-      - uses: marimo-team/internal-gh-actions/release-approval-notification@3c6ddeb4b132541309e3c56bbca8b3605d24ecfd
+      - uses: marimo-team/internal-gh-actions/release-approval-notification@4f73587b473ec48dec41bf7720bf2692d1b9192b
         with:
           slack-webhook-url: ${{ secrets.SLACK_WEBHOOK_URL_RELEASES }}
