@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
       - name: Validate release tag
         if: startsWith(github.ref, 'refs/tags/')
-        uses: marimo-team/internal-gh-actions/validate-release@3c6ddeb4b132541309e3c56bbca8b3605d24ecfd
+        uses: marimo-team/internal-gh-actions/validate-release@4f73587b473ec48dec41bf7720bf2692d1b9192b
         with:
           manifest: package.json
 
@@ -28,7 +28,7 @@ jobs:
 
       - name: ⎔ Setup Node.js
         id: runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -103,7 +103,7 @@ jobs:
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
 
       - name: ⎔ Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ needs.build.outputs.node-version }}
           registry-url: 'https://registry.npmjs.org'
@@ -124,7 +124,7 @@ jobs:
           fetch-depth: 0
 
       - name: ⎔ Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
 
@@ -139,7 +139,7 @@ jobs:
     runs-on: "${{ vars.CI_RUNNER_SMALL || 'ubuntu-latest' }}"
     steps:
       - name: 📣 Notify release result
-        uses: marimo-team/internal-gh-actions/release-notification@3c6ddeb4b132541309e3c56bbca8b3605d24ecfd
+        uses: marimo-team/internal-gh-actions/release-notification@4f73587b473ec48dec41bf7720bf2692d1b9192b
         with:
           results: ${{ toJSON(needs) }}
           slack-webhook-url: ${{ secrets.SLACK_WEBHOOK_URL_RELEASES }}
