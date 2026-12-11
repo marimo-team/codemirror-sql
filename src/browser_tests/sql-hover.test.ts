@@ -17,7 +17,7 @@ test.each(["light", "dark"] as const)("SQL hover renders untrusted column names 
       EditorView.decorations.of(Decoration.set([
         Decoration.mark({ class: "hover-table" }).range(14, 19),
       ])),
-      sqlHover({ schema: { users: [column, "id"] } }),
+      sqlHover({ schema: { users: [column, "id"] }, hoverTime: 1 }),
       defaultSqlHoverTheme(theme),
     ],
     parent: container,
@@ -28,8 +28,13 @@ test.each(["light", "dark"] as const)("SQL hover renders untrusted column names 
     delete document.body.dataset.sqlHoverXss;
   });
 
-  await page.getByText("users", { exact: true }).hover();
-  await expect.poll(() => container.querySelector(".sql-hover-columns code")).not.toBeNull();
+  const table = page.getByText("users", { exact: true });
+  // The browser can retain the pointer position across tests and editor mounts.
+  await table.unhover();
+  await table.hover();
+  await expect.poll(() => container.querySelector(".sql-hover-columns code"), {
+    timeout: 3000,
+  }).not.toBeNull();
   const tooltip = container.querySelector(".cm-sql-hover-tooltip");
   expect(tooltip?.querySelector("img")).toBeNull();
   expect(tooltip?.querySelector(".sql-hover-columns code")?.textContent).toBe(column);
