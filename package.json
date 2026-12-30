@@ -44,7 +44,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "codemirror": "6.0.2",
     "jsdom": "31.0.1",
-    "oxlint": "1.95.0",
+    "oxlint": "1.98.0",
     "playwright": "1.65.1",
     "typescript": "7.0.2",
     "vite": "8.4.0",
