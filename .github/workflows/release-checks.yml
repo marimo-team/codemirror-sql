@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: marimo-team/internal-gh-actions/release-contract@4f73587b473ec48dec41bf7720bf2692d1b9192b
+      - uses: marimo-team/internal-gh-actions/release-contract@a157979c1398780eef544b6a7d1f0f2b323c429e
         with:
           workflows: |
             test.yml
